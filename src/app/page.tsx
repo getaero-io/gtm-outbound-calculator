@@ -127,7 +127,7 @@ export default function Home() {
             GTM Outbound Cost Calculator
           </h1>
           <p className="text-lg text-slate-600 dark:text-slate-300">
-            Estimate your outbound campaign costs with precision
+            See how your contact list, data providers and sending volume affect campaign costs.
           </p>
         </div>
 

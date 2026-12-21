@@ -10,9 +10,16 @@ const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mon
 const GTM_ID = "GTM-PMWN936N";
 const isProduction = process.env.NODE_ENV === "production";
 
+const calculatorUrl = "https://gtm-outbound-calculator.deepline.com/";
+const title = "GTM Outbound Cost Calculator | Deepline";
+const description =
+  "Estimate what an outbound campaign will cost. Compare contact sourcing, enrichment, email inboxes and domains, with or without staffing costs.";
+
 export const metadata: Metadata = {
-  title: "GTM Outbound Cost Calculator",
-  description: "Estimate your outbound campaign costs with precision. Calculate contact sourcing, email enrichment, and infrastructure costs for your GTM outbound strategy.",
+  title,
+  description,
+  alternates: { canonical: calculatorUrl },
+  openGraph: { title, description, url: calculatorUrl, type: "website" },
 };
 
 export default function RootLayout({
