@@ -654,7 +654,7 @@ export default function Calculator() {
                     </div>
                     <div>
                       <div id="setup-costs" className="text-blue-200">Setup Costs</div>
-                      <output aria-labelledby="setup-costs" className="block text-xl font-semibold">
+                      <output aria-labelledby="setup-costs" aria-live="off" className="block text-xl font-semibold">
                         ${results.setup_costs.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                       </output>
                     </div>
@@ -695,7 +695,7 @@ export default function Calculator() {
 
                   <div className="mt-4 pt-4 border-t border-blue-500">
                     <div id="cost-per-meeting" className="text-blue-200">Cost Per Meeting</div>
-                    <output aria-labelledby="cost-per-meeting" className="block text-3xl font-bold">
+                    <output aria-labelledby="cost-per-meeting" aria-live="off" className="block text-3xl font-bold">
                       ${(results.cost_per_meeting_with_headcount ?? results.cost_per_meeting).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                     </output>
                     {headcount.include_headcount_in_total && results.cost_per_meeting_with_headcount && (

@@ -16,6 +16,11 @@ test.describe("metadata before hydration", () => {
     test(`one canonical and matching social metadata for ${path}`, async ({ page }) => {
       const response = await page.goto(path);
       expect(response?.status()).toBe(200);
+      const blocked = /\b(?:noindex|none)\b/i;
+      expect((await response?.headerValue("x-robots-tag")) ?? "").not.toMatch(blocked);
+      const robots = page.locator('meta[name="robots" i], meta[name="googlebot" i]');
+      const directives = await robots.evaluateAll(tags => tags.map(tag => tag.getAttribute("content")).join(","));
+      expect(directives).not.toMatch(blocked);
       await expect(page).toHaveURL(path);
       await expect(page.locator('head link[rel="canonical"]')).toHaveAttribute("href", canonical);
       await expect(page.locator('head meta[property="og:url"]')).toHaveAttribute("content", canonical);
@@ -45,6 +50,9 @@ test("a tracked mobile visit can include or exclude staffing exactly once", asyn
   const initialSetup = await setup.innerText();
   const perMeeting = page.getByLabel("Cost Per Meeting");
   const initialPerMeeting = await perMeeting.innerText();
+  await expect(page.locator('output:not([aria-live="off"])')).toHaveAccessibleName("Total Campaign Cost");
+  await expect(setup).toHaveAttribute("aria-live", "off");
+  await expect(perMeeting).toHaveAttribute("aria-live", "off");
   const include = page.getByLabel("Include headcount in total cost");
   await include.check();
   await page.getByLabel("Cost per SDR per Month").fill("8500");
