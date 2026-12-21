@@ -240,7 +240,8 @@ export function calculateCampaignCosts(input: CalculatorInput): CalculatorOutput
       });
   }
 
-  // Calculate headcount costs first (before total_cost calculation)
+  // Keep the tools-only subtotal separate from the optional staffing line.
+  const total_cost = breakdown.reduce((sum, item) => sum + item.total, 0);
   const headcount_cost =
     headcount?.sdr_count && headcount?.sdr_monthly_cost
       ? headcount.sdr_count * headcount.sdr_monthly_cost
@@ -260,7 +261,6 @@ export function calculateCampaignCosts(input: CalculatorInput): CalculatorOutput
     });
   }
 
-  const total_cost = breakdown.reduce((sum, item) => sum + item.total, 0);
   const monthly_recurring = breakdown
     .filter(
       (b) =>

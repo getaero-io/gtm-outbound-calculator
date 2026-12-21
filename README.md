@@ -20,6 +20,11 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Run the calculator checks
+
+After `npm ci`, run `npx playwright install chromium --only-shell` once, then `npm test`.
+The tests start their own local Next.js server on port 41392.
+
 ## New Features
 
 ### Waterfall Enrichment (Feb 2026)
