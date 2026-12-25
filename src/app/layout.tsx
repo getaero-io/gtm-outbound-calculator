@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
@@ -9,11 +8,6 @@ const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mon
 
 const GTM_ID = "GTM-PMWN936N";
 const isProduction = process.env.NODE_ENV === "production";
-
-export const metadata: Metadata = {
-  title: "GTM Outbound Cost Calculator",
-  description: "Estimate your outbound campaign costs with precision. Calculate contact sourcing, email enrichment, and infrastructure costs for your GTM outbound strategy.",
-};
 
 export default function RootLayout({
   children,
